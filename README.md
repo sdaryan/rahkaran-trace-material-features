@@ -24,6 +24,10 @@
 - **Pi** فقط برای فراخوانی مهارت در گفتگو لازم است. Pi باید به فایل ورودی و Python دارای وابستگی‌ها دسترسی داشته باشد.
 - فایل خام `.xlsx` صادرشده از راهکاران. فایل `rahkaran-trace/scripts/sample-template.xlsx` قالب داخلی است، نه ورودی؛ آن را کنار اسکریپت‌ها نگه دارید.
 
+## نصب منودار با `npx skills`
+
+برای نصب هم‌زمان کتابخانه‌های Python و مهارت در Pi، Codex، Claude Code، Cursor و ابزارهای دیگر، از [راهنمای فارسی نصب منودار](INSTALL_NPX.md) استفاده کنید.
+
 ## نصب دستی
 
 بستهٔ پروژه را استخراج کنید و **پوشهٔ کامل `rahkaran-trace`**، شامل `SKILL.md` و `scripts/`، را به یکی از محل‌های زیر منتقل کنید:
@@ -55,20 +59,15 @@ else
 fi
 ```
 
-**Windows PowerShell:**
+**Windows PowerShell — نصب کتابخانه‌ها و اسکیل با یک دستور**
+
+ZIP را استخراج کنید و PowerShell را در پوشه‌ای باز کنید که `rahkaran-trace` داخل آن است. اگر از محیط مجازی Python استفاده می‌کنید، ابتدا آن را فعال کنید. سپس کل خط زیر را یک‌جا کپی کنید و Enter بزنید:
 
 ```powershell
-py -3 -m pip install openpyxl XlsxWriter
-if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }
-$skills = Join-Path $HOME '.agents\skills'
-$dest = Join-Path $skills 'rahkaran-trace'
-if (Test-Path $dest) {
-    Write-Host 'rahkaran-trace is already installed.'
-} else {
-    New-Item -ItemType Directory -Force -Path $skills | Out-Null
-    Copy-Item -LiteralPath '.\rahkaran-trace' -Destination $dest -Recurse
-}
+& { $ErrorActionPreference = 'Stop'; if (-not (Test-Path -LiteralPath '.\rahkaran-trace\SKILL.md' -PathType Leaf)) { throw 'Run this command from the extracted project folder.' }; if ($env:VIRTUAL_ENV -or -not (Get-Command py -ErrorAction SilentlyContinue)) { python -m pip install openpyxl XlsxWriter } else { py -3 -m pip install openpyxl XlsxWriter }; if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }; $skills = Join-Path $HOME '.agents\skills'; $dest = Join-Path $skills 'rahkaran-trace'; if (Test-Path -LiteralPath $dest) { Write-Host 'Dependencies installed; existing skill was not overwritten.' } else { New-Item -ItemType Directory -Force -Path $skills | Out-Null; Copy-Item -LiteralPath '.\rahkaran-trace' -Destination $dest -Recurse; Write-Host 'Dependencies and rahkaran-trace installed.' } }
 ```
+
+بعد از نصب، Pi را دوباره باز کنید یا `/reload` بزنید.
 
 ## اجرا در Pi: پرامپت‌های قابل کپی
 
