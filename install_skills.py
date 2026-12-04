@@ -37,9 +37,9 @@ def main():
     while True:
         reply = input('شماره‌ها را با فاصله یا ویرگول وارد کنید: ').strip()
         parts = re.split(r'[\s,،]+', reply)
-        if parts == ['0']:
+        if parts == ['0'] or (len(parts) == 1 and len(parts[0]) == 1 and parts[0].isdecimal() and int(parts[0]) == 0):
             return 0
-        if all(p.isascii() and p.isdecimal() and len(p) == 1 and 1 <= int(p) <= len(AGENTS) for p in parts):
+        if all(len(p) == 1 and p.isdecimal() and 1 <= int(p) <= len(AGENTS) for p in parts):
             selected = [AGENTS[i - 1] for i in dict.fromkeys(map(int, parts))]
             break
         print('شمارهٔ معتبر وارد کنید؛ برای نمونه: 1 3')
